@@ -1,0 +1,80 @@
+# ==========================================
+# SEGRETI & VARIABILI D'AMBIENTE (Tutto il repo)
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+credentials.json
+service-account*.json
+# Decommenta la riga sotto se decidete di NON committare google-services.json:
+# google-services.json
+
+# ==========================================
+# ANDROID & KOTLIN (mobile/)
+# ==========================================
+# File generati e cache di compilazione
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+.gradle/
+.cxx/
+captures/
+
+# Configurazioni locali (chiavi, SDK path, IP dell'edge)
+local.properties
+
+# File specifici dell'IDE (Android Studio / IntelliJ)
+*.iml
+.idea/
+!.idea/codeStyles
+!.idea/runConfigurations
+
+# Log e profilazione
+*.log
+*.hprof
+
+# ==========================================
+# PYTHON & FASTAPI (edge/ e cloud/)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# File CSV generati dai benchmark locali (togli se vuoi versionarli)
+*.csv
+
+# ==========================================
+# TERRAFORM & CLOUD (infra/)
+# ==========================================
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+override.tf
+override.tf.json
+
+# ==========================================
+# SISTEMA OPERATIVO (Windows / macOS / Linux)
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
