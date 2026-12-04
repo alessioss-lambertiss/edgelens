@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Android
+*.iml
+.gradle/
+.idea/
+build/
+captures/
+.cxx/
+local.properties
+*.apk
+*.aab
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Segreti
+.env
+.env.*
+!.env.example
+*.pem
+service-account*.json
