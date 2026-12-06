@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+.venv/
+uploads/
+__pycache__/
+*.pyc
+.env
