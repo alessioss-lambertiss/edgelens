@@ -30,3 +30,11 @@ venv/
 !.env.example
 *.pem
 service-account*.json
+
+# Segreti e configurazioni locali / Firebase
+.env
+.env.*
+!.env.example
+google-services.json
+*-key.json
+*service-account*.json
