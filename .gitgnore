@@ -29,6 +29,7 @@ build/
 .gradle/
 .cxx/
 captures/
+uploads/
 
 # Configurazioni locali (chiavi, SDK path, IP dell'edge)
 local.properties
