@@ -15,3 +15,10 @@
 - **Separazione delle variabili d'ambiente:** `GCP_REGION` (`europe-west1`) e `VERTEX_LOCATION` (`europe-west1`) sono mantenute distinte per consentire un eventuale switch verso l'endpoint `global` di Vertex AI senza impattare Cloud Run.
 - **Autenticazione API e policy di dominio:** Il backend espone un middleware che valida i Firebase ID Token (`getIdToken()` dall'app Android dopo `signInWithCredential`). Al deploy su Cloud Run verrà verificata l'eventuale restrizione organizzativa (`organizations/419434806130`) su `--allow-unauthenticated` (`allUsers`), con eventuale fallback via Firebase Hosting rewrite.
 - **Follow-up mobile:** Aggiungere su Firebase gli SHA-1 di release e di Play App Signing prima della pubblicazione.
+
+## [2026-12-07] Rifinitura Strategia Deploy Cloud Run e Documentazione Infrastruttura
+
+### Aggiornamenti tecnici
+- **Esposizione pubblica Cloud Run (`--no-invoker-iam-check`):** Per evitare blocchi legati al vincolo organizzativo *Domain Restricted Sharing* (`organizations/419434806130`), il deploy su Cloud Run utilizzerà `--no-invoker-iam-check` anziché il binding IAM `allUsers`, mantenendo l'autenticazione applicativa tramite middleware di verifica dei Firebase ID Token e limitando la scalabilità con `--max-instances=3`. Il rewrite su Firebase Hosting resta come fallback solo qualora risulti attivo `constraints/run.managed.requireInvokerIam`.
+- **Hardening futuro Secret Manager:** Precisato che `roles/secretmanager.secretAccessor` verrà ristretto dal livello di progetto ai singoli segreti non appena saranno introdotte credenziali di terze parti.
+- **Variabile `GEMINI_MODEL`:** Da valorizzare prima del deploy previa verifica di disponibilità in `europe-west1` (con fallback `VERTEX_LOCATION=global` se necessario).
