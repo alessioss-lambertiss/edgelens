@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.git
+.env
+.env.*
+*-key.json
+*serviceaccount*.json
+google-services.json

@@ -22,3 +22,11 @@
 - **Esposizione pubblica Cloud Run (`--no-invoker-iam-check`):** Per evitare blocchi legati al vincolo organizzativo *Domain Restricted Sharing* (`organizations/419434806130`), il deploy su Cloud Run utilizzerà `--no-invoker-iam-check` anziché il binding IAM `allUsers`, mantenendo l'autenticazione applicativa tramite middleware di verifica dei Firebase ID Token e limitando la scalabilità con `--max-instances=3`. Il rewrite su Firebase Hosting resta come fallback solo qualora risulti attivo `constraints/run.managed.requireInvokerIam`.
 - **Hardening futuro Secret Manager:** Precisato che `roles/secretmanager.secretAccessor` verrà ristretto dal livello di progetto ai singoli segreti non appena saranno introdotte credenziali di terze parti.
 - **Variabile `GEMINI_MODEL`:** Da valorizzare prima del deploy previa verifica di disponibilità in `europe-west1` (con fallback `VERTEX_LOCATION=global` se necessario).
+
+## [2026-12-11] Sviluppo e Primo Deploy Cloud Gateway su Cloud Run (`v0.1.1`)
+
+### Attività completate
+- **Backend FastAPI (`cloud/`):** Implementati `cloud/main.py`, `cloud/requirements.txt`, `cloud/Dockerfile` e `cloud/.dockerignore` con pipeline sequenziale Cloud Vision (`LANDMARK_DETECTION`, `LABEL_DETECTION`, `TEXT_DETECTION`) -> Vertex AI Gemini (`gemini-3.5-flash-lite` su multi-region `eu`) -> calibrazione della confidenza tramite distanza GPS -> salvataggio metadati su Cloud Firestore `(default)` (collection `analyses`, coordinate arrotondate a 3 decimali ~110 m).
+- **Secret Manager:** Creato il segreto `edgelens-edge-key` in `europe-west1` e assegnato `roles/secretmanager.secretAccessor` direttamente al Service Account `edgelens-backend` per proteggere `/v1/analyze` tramite header `X-Edge-Key` durante i test con `AUTH_DISABLED=1`.
+- **Build & Deploy Cloud Run:** Compilata immagine `linux/amd64` (`cloud:v0.1.1` con permessi `644` su `main.py` per esecuzione con utente non privilegiato `appuser`), caricata su Artifact Registry e deployata su Cloud Run (`edgelens-cloud`, `--no-invoker-iam-check`, `--max-instances=3`, `512Mi`).
+- **Smoke test:** Verificati `GET /health` (`200 OK`) e `POST /v1/analyze` (`request_id: smoke-001`) sull'URL `https://edgelens-cloud-ec66bu4nqa-ew.a.run.app`.
