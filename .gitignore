@@ -35,3 +35,11 @@ service-account*.json
 edgelens-photos/
 edge/data/
 edgelens-photos-jpg/
+
+# Segreti e configurazioni locali / Firebase
+.env
+.env.*
+!.env.example
+google-services.json
+*-key.json
+*service-account*.json

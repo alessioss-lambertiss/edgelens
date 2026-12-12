@@ -1,0 +1,10 @@
+# Soli limiti inferiori, conservativi: NON ho potuto testare l'installazione (nessuna rete nel mio ambiente).
+# Dopo il primo build funzionante esegui `pip freeze` nel container e blocca le versioni (pin).
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9      # request.form() per multipart/form-data
+pydantic>=2.6
+firebase-admin>=6.5          # verify_id_token (usa i certificati pubblici Google)
+google-cloud-firestore>=2.16 # AsyncClient
+google-cloud-vision>=3.7     # ImageAnnotatorClient.batch_annotate_images
+google-genai>=1.30           # Gemini su Vertex AI (vertexai=True)
