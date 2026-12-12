@@ -30,3 +30,8 @@ venv/
 !.env.example
 *.pem
 service-account*.json
+
+#Edge: photos e data
+edgelens-photos/
+edge/data/
+edgelens-photos-jpg/
