@@ -132,7 +132,7 @@ Esito atteso: `200` con `request_id`, `type`, `type_confidence`, `title`, `summa
 | edge0001 | no | 9958 ms | 6026 ms | monument | 0.7 |
 | edge0002 | sì | 10357 ms | 5455 ms | monument | 0.7 |
 
-La differenza tra `t_cloud` (misurato dall'edge) e `cloud_total` (misurato dal cloud) è rete, cold start e invio dell'immagine. Timeout dell'edge verso il cloud: 30 s.
+La differenza tra `t_cloud` (misurato dall'edge) e `cloud_total` (misurato dal cloud) è rete, cold start e invio dell'immagine. Timeout dell'edge verso il cloud: 40 s.
 
 ### Errori comuni
 
