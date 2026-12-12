@@ -149,9 +149,3 @@ La differenza tra `t_cloud` (misurato dall'edge) e `cloud_total` (misurato dal c
 - `timing_ms` del cloud è un numero, non un oggetto: l'edge lo converte in `{"cloud_total": ...}` e aggiunge i propri tempi.
 - Timeout di 10 s troppo stretto per Vision + Gemini: portato a 30 s.
 - Errori di battitura nel codice (`request id`, `'-Request-Id'`, `vid`): corretti.
-
-## 4. Prossimi passi
-
-- Merge dell'edge in `main` e prova con l'app di Alessio (stesso `request_id` in Logcat, edge e Cloud Run).
-- Login Firebase: togliere `X-Edge-Key`, `AUTH_DISABLED=0`.
-- F2: caricare OpenCLIP nell'edge e allineare le classi con il cloud.
