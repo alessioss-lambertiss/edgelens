@@ -76,8 +76,6 @@ docker compose up --build
 Fermare: `Ctrl+C` e `docker compose down`. Dopo ogni modifica al codice o al `.env` ripetere con `--build`.
 Verifica: `http://localhost:8000/health` deve rispondere `{"status":"ok"}`.
 
-L'emulatore Android raggiunge l'edge su `http://10.0.2.2:8000/`. Con un telefono vero serve l'IP del PC nella stessa rete, da aggiungere a `network_security_config.xml`.
-
 ### Avvio senza Docker (sviluppo veloce)
 
 ```
