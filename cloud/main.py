@@ -482,7 +482,12 @@ def calibrate_confidence(conf: float, title: str, vision: dict[str, Any]) -> flo
         elif dist is not None and dist >= GEO_FAR_M:
             conf = min(conf, 0.6)  # concordano ma il GPS e' lontanissimo: sospetto
     elif top["score"] >= 0.7:
-        conf = min(conf, 0.7)  # Vision e' sicura di un altro soggetto: abbassa
+        if dist is not None and dist <= GEO_NEAR_M:
+            conf = min(0.98, max(conf, min(0.95, top["score"])) + 0.05)
+        elif dist is not None and dist >= GEO_FAR_M:
+            conf = min(conf, 0.6)
+        else:
+            conf = min(conf, 0.7)  # Vision e' sicura ma titolo diverso e senza GPS
     return round(conf, 3)
 
 
@@ -607,7 +612,12 @@ async def analyze(request: Request, ident: dict = Depends(authenticate)) -> JSON
     gemini_ms = round((time.perf_counter() - t_gem) * 1000)
 
     timing_ms = round((time.perf_counter() - t0) * 1000)
-    body = {"request_id": rid, **result, "timing_ms": timing_ms, "bytes": len(inp.image)}
+    body = {
+        "request_id": rid,
+        **result,
+        "timing_ms": {"vision_ms": vision_ms, "gemini_ms": gemini_ms, "cloud_total": timing_ms},
+        "bytes": {"uploaded": len(inp.image)},
+    }
 
     # 3) Firestore: si attende (max 3 s) invece di un background task, perche' dopo la risposta
     #    Cloud Run riduce la CPU e la scrittura potrebbe non completarsi.
