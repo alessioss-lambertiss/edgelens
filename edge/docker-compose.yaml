@@ -7,3 +7,13 @@ services:
       - .env
     volumes:
       - ./data:/srv/data
+
+  tunnel:
+    image: ngrok/ngrok:latest
+    profiles: [ "tunnel" ]
+    restart: unless-stopped
+    command: http --url=https://${NGROK_DOMAIN} edge:8000
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    depends_on:
+      - edge
